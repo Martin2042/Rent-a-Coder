@@ -5,12 +5,13 @@ require("dotenv").config();
 const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const verifyToken = require("./middleware/authMiddleware");
-
+const chatRoutes = require("./routes/chatRoutes");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.use("/uploads", express.static("uploads"));
+app.use("/api/chat", chatRoutes);
 app.use("/api/auth", authRoutes);
 
 // Home Route
@@ -37,3 +38,7 @@ app.listen(PORT, () => {
 });
 const jobRoutes = require("./routes/jobRoutes");
 app.use("/api/jobs", jobRoutes);
+const bidRoutes = require("./routes/bidRoutes");
+app.use("/api/bids", bidRoutes);
+const uploadRoutes = require("./routes/uploadRoutes");
+app.use("/api/upload", uploadRoutes);
